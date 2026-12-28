@@ -1,6 +1,7 @@
 #ifndef COLUMN_HPP
 #define COLUMN_HPP
 
+#include <cstdint>
 #include "constants.hpp"
 
 enum ColumnType
@@ -13,13 +14,13 @@ enum ColumnType
 class Column
 {
 public:
-    Column(const char* name, int length, ColumnType type);
+    Column(const char* name, uint32_t length, ColumnType type);
     ~Column();
     void write();
     void load();
 private:
     char name[COLUMN_MAX_LEN];
-    int length;
+    uint32_t length;
     ColumnType type;
 };
 
