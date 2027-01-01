@@ -1,18 +1,26 @@
-#include "table.hpp"
-#include <cstring>
+#include "table.h"
 
-Table::Table(const char* name)
-{
-    strncpy(this->name, name, COLUMN_MAX_LEN);
-    this->columns = nullptr;
-    this->column_count = 0;
+#include <string>
+#include <iostream>
+#include <fstream>
+
+Table::Table(std::string name): name(name), column_count(0) {}
+
+void Table::addColumn(Column c) {
+    columns[column_count++] = c;
 }
 
-Table::~Table() {
-    delete[] this->columns;
+void Table::write() {
+    std::ofstream fout(name + ".tbl", std::ios::out);
+    if(!fout) {
+        std::cerr << "Error opening file\n";
+        return;
+    }
+    fout << name.c_str() << static_cast<char>(column_count);
+    for(int i = 0; i < column_count; i++) {
+        fout << columns[i].getName().c_str() << static_cast<char>(columns[i].getType());
+    }
+    fout.close();
 }
 
-void Table::addColumn(Column c) {}
-
-void Table::write() {}
 void Table::load() {}
