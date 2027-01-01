@@ -12,6 +12,8 @@ public:
     void write();
     void load();
     std::string getName() { return name; }
+    int getColumnCount() { return column_count; }
+    Column getColumn(int i) { return columns[i]; }
 private:
     std::string name;
     Column columns[COLUMN_MAX_LEN];
