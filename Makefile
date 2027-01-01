@@ -5,19 +5,24 @@ TARGET := bin/yosai
 SOURCES := $(wildcard src/*.cpp)
 OBJECTS := $(patsubst src/%.cpp,build/%.o,$(SOURCES))
 
+MKDIR := mkdir -p
+RM := rm -f
+RMDIR := rm -rf
+
 .PHONY: all clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	@mkdir -p bin
+	$(MKDIR) bin
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 build/%.o: src/%.cpp
-	@mkdir -p build
+	$(MKDIR) build
 	$(CXX) $(CXXFLAGS) -I src -MMD -MP -c $< -o $@
 
-clean:
-	rm -rf bin
+clean::
+	$(RMDIR) bin
+	$(RMDIR) build
 
 -include $(OBJECTS:.o=.d)
